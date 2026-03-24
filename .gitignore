@@ -1,0 +1,5 @@
+# PyCharm
+.idea/
+
+# Compiled Python files
+__pycache__/
