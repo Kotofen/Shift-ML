@@ -2,7 +2,9 @@
 
 ## Description
 This project was made during SHIFT-ML course.
-###Project structure
+
+### Project structure
+
 ```sh
 └───src
     ├───app
@@ -13,4 +15,5 @@ This project was made during SHIFT-ML course.
     └───config
 ```
 
-##(Description and readme will be completed later, after other homeworks) 
+
+## (Description and readme will be completed later, after other homeworks) 
