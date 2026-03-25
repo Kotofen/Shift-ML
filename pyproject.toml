@@ -1,0 +1,18 @@
+[project]
+name = "credit-scoring"
+version = "0.1.0"
+description = "SHIFT-ML project"
+authors = [
+    {name = "Иван Казанцев",email = "ivka211@yandex.ru"}
+]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "jupyterlab (>=4.5.6,<5.0.0)",
+    "ipykernel (>=7.2.0,<8.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
