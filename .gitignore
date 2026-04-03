@@ -6,3 +6,7 @@ __pycache__/
 
 # Virtual Environment
 .venv
+
+notebooks/.ipynb_checkpoints
+
+log
