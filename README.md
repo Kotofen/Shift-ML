@@ -6,12 +6,15 @@ This project was made during SHIFT-ML course.
 ### Project structure
 
 ```sh
+├───notebooks
+│ 
 └───src
     ├───app
     │   ├───antifraud
     │   ├───core
     │   ├───modelling
-    │   └───scoring
+    │   ├───scoring
+    │   └───utils    
     └───config
 ```
 
