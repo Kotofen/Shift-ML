@@ -17,6 +17,7 @@ dependencies = [
     "seaborn (>=0.13.2,<0.14.0)",
     "scikit-learn (==1.7.2)",
     "catboost (>=1.2.10,<2.0.0)",
+    "scipy (==1.15.3)",
     "dvc (>=3.67.1,<4.0.0)"
 ]
 
