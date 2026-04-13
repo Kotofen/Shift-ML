@@ -1,5 +1,5 @@
 import pandas as pd
-from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.preprocessing import StandardScaler, OneHotEncoder, LabelEncoder
 from src.app.utils.db_work import DatabaseClient
 
 
@@ -61,6 +61,19 @@ def gender_code_ohe(data):
             data.select_dtypes(exclude='object').reset_index(drop=True),
             pd.DataFrame(codes, columns=feature_names).astype(int)
         ], axis=1)
+    return data
+
+
+def le_gender_code(data):
+    """
+    Кодирует категориальный столбец code_gender с помощью Label Encoder.
+    Args:
+        data: Преобразовываемый датафрейм.
+    Returns:
+        DataFrame: Датафрейм с закодированным категориальным признаком.
+    """
+    le = LabelEncoder()
+    data['code_gender'] = le.fit_transform(data['code_gender'])
     return data
 
 
