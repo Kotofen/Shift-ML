@@ -53,5 +53,4 @@ best_model = grid.best_estimator_
 y_proba = best_model.predict_proba(x_test)[:, 1]
 print("Test ROC-AUC:", roc_auc_score(y_test, y_proba))
 
-with open('CatBoostClassifier.pkl', 'wb') as f:
-    pickle.dump(best_model, f)
+best_model.save_model('./CatBoostClassifier.pkl')
