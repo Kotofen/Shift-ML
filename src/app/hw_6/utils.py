@@ -18,6 +18,7 @@ def load_data():
             FLOOR((DAYS_EMPLOYED * -1)/365.25) as work_exp,
             region_rating_client,
             flag_own_car, flag_own_realty,
+            ext_source_1, ext_source_2, ext_source_3,
             target
         FROM application
         WHERE target is not null;
@@ -37,6 +38,7 @@ def remove_nulls(data):
     """
     # Пропущенные значения присутствуют только в столбце amt_annuity
     # Так как пропущено всего 12 значений из 300 тысяч, целесообразно будет удалить строки с Null
+    data[['ext_source_1', 'ext_source_2', 'ext_source_3']] = data[['ext_source_1', 'ext_source_2', 'ext_source_3']].fillna(0)
     data = data.dropna()
     # В столбце work_exp (рабочий стаж) вместо пропущенных значений присутствует -1000 для неработающих клиентов
     # Заменим эти значения на 0
