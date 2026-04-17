@@ -9,6 +9,11 @@ __pycache__/
 
 notebooks/.ipynb_checkpoints
 
+# Folders with data files
 log
-
 data
+
+# Homework4 created csv files
+src/app/modelling/features/bureau_features.csv
+src/app/modelling/features/bureau_balance_features.csv
+src/app/modelling/features/application_features.csv
