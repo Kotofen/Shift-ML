@@ -1,4 +1,5 @@
 import pandas as pd
+import pickle
 from sklearn.preprocessing import StandardScaler, OneHotEncoder, LabelEncoder
 from src.app.utils.db_work import DatabaseClient
 
@@ -50,9 +51,10 @@ def gender_code_ohe(train, test):
     """
     Кодирует категориальный столбец code_gender с помощью One Hot Encoder.
     Args:
-        data: Преобразовываемый датафрейм.
+        train: Тренировочная выборка.
+        test: Тестовая выборка
     Returns:
-        DataFrame: Датафрейм с закодированным категориальным признаком.
+        train, test (DataFrame): Тренировочная и тестовая выборки с закодированным категориальным признаком.
     """
     ohe = OneHotEncoder()
     train_gender = train[['code_gender']]
@@ -89,3 +91,21 @@ def scale_x(train, test):
     train[numeric_features] = scaler.fit_transform(train[numeric_features])
     test[numeric_features] = scaler.transform(test[numeric_features])
     return train, test
+
+
+def load_train_data(catboost=False):
+    """
+    Загрузка подготовленных данных для обучения моделей.
+    Args:
+        catboost (bool): Default to False. Если True, загружает данные без кодирования категориальных признаков.
+    Returns:
+        x_train, x_test, y_train, y_test (DataFrame): Тренировочная и тестовая выборки для обучения моделей.
+    """
+    if catboost:
+        with open('data/CatBoostData.pkl', 'rb') as f:
+            x_train, x_test, y_train, y_test = pickle.load(f)
+        return x_train, x_test, y_train, y_test
+
+    with open('data/Data.pkl', 'rb') as f:
+        x_train, x_test, y_train, y_test = pickle.load(f)
+    return x_train, x_test, y_train, y_test

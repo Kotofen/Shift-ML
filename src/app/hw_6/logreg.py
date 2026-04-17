@@ -3,30 +3,13 @@ import pickle
 import os
 import numpy as np
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import GridSearchCV, train_test_split
+from sklearn.model_selection import GridSearchCV
 from sklearn.metrics import roc_auc_score
-from src.app.hw_6.utils import load_data, remove_nulls, gender_code_ohe, scale_x
+from src.app.hw_6.utils import load_train_data
 
 
 def main():
-    # Загружаем данные
-    df = load_data()
-    # Убираем пропущенные значения
-    df = remove_nulls(df)
-
-    # Переводим bool в int
-    df['flag_own_car'] = df['flag_own_car'].astype(int)
-    df['flag_own_realty'] = df['flag_own_realty'].astype(int)
-
-    y = df['target']
-    x = df.drop(columns=['target'])
-
-    x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, shuffle=True, random_state=13)
-
-    # Кодируем столбец со строковыми данными (code_gender)
-    x_train, x_test = gender_code_ohe(x_train, x_test)
-    # Масштабируем числовые признаки
-    x_train, x_test = scale_x(x_train, x_test)
+    x_train, x_test, y_train, y_test = load_train_data()
 
     model = LogisticRegression(max_iter=500)
     # Сетка параметров для дальнейшего поиска лучшей комбинации
