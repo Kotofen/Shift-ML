@@ -58,7 +58,7 @@
 
 ### Лучшие параметры и результаты обучения
 
-![Screenshot](./logreg_res.png)
+![Screenshot](./readme_pics/logreg_res.png)
 
 ## Дерево (DecisionTreeClassifier)
 
@@ -76,7 +76,7 @@
 
 ### Лучшие параметры и результаты обучения
 
-![Screenshot](./Tree_res.png)
+![Screenshot](./readme_pics/Tree_res.png)
 ## Случайный лес (RandomForestClassifier)
 
 ### Подбор гиперпараметров
@@ -93,7 +93,7 @@
 
 ### Лучшие параметры и результаты обучения
 
-![Screenshot](./Forest_res.png)
+![Screenshot](./readme_pics/Forest_res.png)
 ## Градиентный бустинг (CatBoostClassifier)
 
 ### Подбор гиперпараметров
@@ -110,7 +110,7 @@
 
 ### Лучшие параметры и результаты обучения
 
-![Screenshot](./Boost_res.png)
+![Screenshot](./readme_pics/Boost_res.png)
 
 ## Выводы
 

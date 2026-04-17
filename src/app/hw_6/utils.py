@@ -46,7 +46,7 @@ def remove_nulls(data):
     return data
 
 
-def gender_code_ohe(data):
+def gender_code_ohe(train, test):
     """
     Кодирует категориальный столбец code_gender с помощью One Hot Encoder.
     Args:
@@ -55,28 +55,22 @@ def gender_code_ohe(data):
         DataFrame: Датафрейм с закодированным категориальным признаком.
     """
     ohe = OneHotEncoder()
-    data_gender = data[['code_gender']]
-    codes = ohe.fit_transform(data_gender).toarray()
+    train_gender = train[['code_gender']]
+    test_gender = test[['code_gender']]
+    train_codes = ohe.fit_transform(train_gender).toarray()
+    test_codes = ohe.transform(test_gender).toarray()
     feature_names = ohe.get_feature_names_out()
-    data = pd.concat(
+    train = pd.concat(
         [
-            data.select_dtypes(exclude='object').reset_index(drop=True),
-            pd.DataFrame(codes, columns=feature_names).astype(int)
+            train.select_dtypes(exclude='object').reset_index(drop=True),
+            pd.DataFrame(train_codes, columns=feature_names).astype(int)
         ], axis=1)
-    return data
-
-
-def le_gender_code(data):
-    """
-    Кодирует категориальный столбец code_gender с помощью Label Encoder.
-    Args:
-        data: Преобразовываемый датафрейм.
-    Returns:
-        DataFrame: Датафрейм с закодированным категориальным признаком.
-    """
-    le = LabelEncoder()
-    data['code_gender'] = le.fit_transform(data['code_gender'])
-    return data
+    test = pd.concat(
+        [
+            test.select_dtypes(exclude='object').reset_index(drop=True),
+            pd.DataFrame(test_codes, columns=feature_names).astype(int)
+        ], axis=1)
+    return train, test
 
 
 def scale_x(train, test):
