@@ -14,7 +14,7 @@ def main():
     model = LogisticRegression(max_iter=500)
     # Сетка параметров для дальнейшего поиска лучшей комбинации
     param_grid = {
-        'C': [0.01],  # Степень регуляризации
+        'C': [0.01, 0.1, 1, 10, 100],  # Степень регуляризации
         'penalty': ['l1', 'l2'],
         'solver': ['liblinear'],  # Указываем solver подходящий и для l1 и для l2
         'class_weight': [None, 'balanced']
