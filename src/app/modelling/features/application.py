@@ -232,7 +232,7 @@ def main():
     features['credit_rate'] = count_rate(df, db).set_axis(df['sk_id_curr'])
 
     # Сохраняем датафрейм с фичами в csv
-    features.to_csv('application_features.csv', index=True)
+    features.to_csv('src/app/modelling/features/application_features.csv', index=True)
 
 
 main()

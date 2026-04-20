@@ -1,0 +1,50 @@
+schema: '2.0'
+stages:
+  prepare_application_features:
+    cmd: set PYTHONPATH=. && python -m src.app.modelling.features.application
+    deps:
+    - path: src/app/modelling/features/application.py
+      hash: md5
+      md5: 93fb47b0a5fc4706d7522fbf9200797f
+      size: 12206
+    - path: src/config/db_config.py
+      hash: md5
+      md5: 551eddc24a40a3913c423586af047ad3
+      size: 335
+    outs:
+    - path: src/app/modelling/features/application_features.csv
+      hash: md5
+      md5: dcbeb2d24fe3a555c8647e60142df5b1
+      size: 31167997
+  prepare_bureau_features:
+    cmd: set PYTHONPATH=. && python -m src.app.modelling.features.bureau
+    deps:
+    - path: src/app/modelling/features/bureau.py
+      hash: md5
+      md5: 90bfd41d5eb42f2a50681fb313245a1b
+      size: 6679
+    - path: src/config/db_config.py
+      hash: md5
+      md5: 551eddc24a40a3913c423586af047ad3
+      size: 335
+    outs:
+    - path: src/app/modelling/features/bureau_features.csv
+      hash: md5
+      md5: 6bd941f3637b307df5f2fd1ce75dcc74
+      size: 42299148
+  prepare_bureau_balance_features:
+    cmd: set PYTHONPATH=. && python -m src.app.modelling.features.bureau_balance
+    deps:
+    - path: src/app/modelling/features/bureau_balance.py
+      hash: md5
+      md5: e2174fcf3c778e82d5aaa8694fbf8202
+      size: 7861
+    - path: src/config/db_config.py
+      hash: md5
+      md5: 551eddc24a40a3913c423586af047ad3
+      size: 335
+    outs:
+    - path: src/app/modelling/features/bureau_balance_features.csv
+      hash: md5
+      md5: 28417282f3de2133e5b4538d4b7bed95
+      size: 8883713
