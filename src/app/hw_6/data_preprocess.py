@@ -4,7 +4,7 @@ from sklearn.model_selection import train_test_split
 from src.app.hw_6.utils import load_data, remove_nulls, gender_code_ohe, scale_x
 
 
-def main():
+def data_preprocess():
     # Загружаем данные
     df = load_data()
     # Убираем пропущенные значения
@@ -38,4 +38,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    data_preprocess()
