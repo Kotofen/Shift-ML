@@ -1,0 +1,28 @@
+stages:
+  prepare_application_features:
+    # Меняем рабочую директорию на шаг выше
+    wdir: ..
+    cmd: set PYTHONPATH=. && python -m src.app.modelling.features.application
+    deps:
+      - src/app/modelling/features/application.py
+      - src/config/db_config.py
+    outs:
+      - src/app/modelling/features/application_features.csv
+
+  prepare_bureau_features:
+    wdir: ..
+    cmd: set PYTHONPATH=. && python -m src.app.modelling.features.bureau
+    deps:
+      - src/app/modelling/features/bureau.py
+      - src/config/db_config.py
+    outs:
+      - src/app/modelling/features/bureau_features.csv
+
+  prepare_bureau_balance_features:
+    wdir: ..
+    cmd: set PYTHONPATH=. && python -m src.app.modelling.features.bureau_balance
+    deps:
+      - src/app/modelling/features/bureau_balance.py
+      - src/config/db_config.py
+    outs:
+      - src/app/modelling/features/bureau_balance_features.csv

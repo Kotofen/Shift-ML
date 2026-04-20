@@ -126,7 +126,7 @@ def main():
     features = count_closed_counts_by_type(df, features)
 
     # Сохраняем датафрейм с фичами в csv
-    features.to_csv('bureau_features.csv', index=True)
+    features.to_csv('src/app/modelling/features/bureau_features.csv', index=True)
 
 
 main()

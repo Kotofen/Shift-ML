@@ -1,0 +1,4 @@
+[core]
+    remote = homework8
+['remote "homework8"']
+    url = ../dvc_storage

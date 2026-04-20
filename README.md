@@ -7,12 +7,14 @@ This project was made during SHIFT-ML course.
 
 ```sh
 ├───notebooks
+├───pipeline
 │ 
 └───src
     ├───app
     │   ├───antifraud
     │   ├───core
     │   ├───modelling
+    |   |   └───features
     │   ├───scoring
     │   └───utils    
     └───config

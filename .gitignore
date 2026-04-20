@@ -7,11 +7,13 @@ __pycache__/
 # Virtual Environment
 .venv
 
-notebooks/.ipynb_checkpoints
+.ipynb_checkpoints
+catboost_info
 
 # Folders with data files
 log
 data
+dvc_storage
 
 # Homework4 created csv files
 src/app/modelling/features/bureau_features.csv

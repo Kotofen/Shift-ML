@@ -137,7 +137,7 @@ def main():
     features['days_since_last_active_credit'] = get_days_since_last_active_credit(merged_df)
 
     # Сохраняем датафрейм с фичами в csv
-    features.to_csv('bureau_balance_features.csv', index=True)
+    features.to_csv('src/app/modelling/features/bureau_balance_features.csv', index=True)
 
 
 main()
