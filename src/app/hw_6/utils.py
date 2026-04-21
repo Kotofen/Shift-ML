@@ -93,19 +93,20 @@ def scale_x(train, test):
     return train, test
 
 
-def load_train_data(catboost=False):
+def load_train_data(path_to_files='data/', catboost=False):
     """
     Загрузка подготовленных данных для обучения моделей.
     Args:
         catboost (bool): Default to False. Если True, загружает данные без кодирования категориальных признаков.
+        path_to_files (str): Путь до директории с файлами
     Returns:
         x_train, x_test, y_train, y_test (DataFrame): Тренировочная и тестовая выборки для обучения моделей.
     """
     if catboost:
-        with open('data/CatBoostData.pkl', 'rb') as f:
+        with open(path_to_files + 'CatBoostData.pkl', 'rb') as f:
             x_train, x_test, y_train, y_test = pickle.load(f)
         return x_train, x_test, y_train, y_test
 
-    with open('data/Data.pkl', 'rb') as f:
+    with open(path_to_files + 'Data.pkl', 'rb') as f:
         x_train, x_test, y_train, y_test = pickle.load(f)
     return x_train, x_test, y_train, y_test
