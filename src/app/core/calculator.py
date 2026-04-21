@@ -41,7 +41,9 @@ class Calculator:
         if max(features.ext_source_1, features.ext_source_2, features.ext_source_3) > 0.55:
             amount += 50000
         # Если среди ненулевых значений есть хотя бы одно меньше 0.25 уменьшаем сумму
-        elif min(x for x in (features.ext_source_1, features.ext_source_2, features.ext_source_3) if x != 0) < 0.25:
+        # default 1 нужен чтобы избежать ошибки когда все значения равны 0
+        elif min((x for x in [features.ext_source_1, features.ext_source_2,
+                             features.ext_source_3] if x != 0), default=1.0) < 0.25:
             amount -= 20000
         # Увеличиваем одобряемую сумму в зависимости от наличия авто или недвижимости
         if features.flag_own_car == 1:
