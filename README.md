@@ -13,6 +13,7 @@ This project was made during SHIFT-ML course.
     ├───app
     │   ├───antifraud
     │   ├───core
+    │   ├───hw_6
     │   ├───modelling
     |   |   └───features
     │   ├───scoring
