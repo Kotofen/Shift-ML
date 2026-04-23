@@ -6,9 +6,9 @@ from src.app.core.api import Features, ScoringResult, ScoringDecision
 
 class DecisionModel(object):
     """Класс для моделей c расчетом proba и threshold."""
-
+    # Трешхолд для определения отказа. Значение 0.175 получено в ДЗ 7, где все клиенты
+    # С пробой выше 0.175 попали в 10 дециль - группа откзаников.
     _threshold = 0.175
-    _approved_amount = 100_000
 
     def __init__(self, model_path: str):
         """Создает объект класса."""

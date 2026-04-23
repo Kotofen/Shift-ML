@@ -19,7 +19,7 @@ class ScoringResult:
 
 @dataclass
 class Features:
-    """13 фич использующихся в модели."""
+    """Фичи использующиеся в модели."""
     income: float = 0
     annuity: float = 0
     credit_amount: float = 0
