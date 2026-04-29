@@ -8,7 +8,7 @@ from sklearn.metrics import roc_auc_score
 from src.app.hw_6.utils import load_train_data
 
 
-def main():
+def train_forest():
     x_train, x_test, y_train, y_test = load_train_data()
 
     model = RandomForestClassifier(random_state=13)
@@ -43,4 +43,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    train_forest()
